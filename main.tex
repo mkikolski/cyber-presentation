@@ -1,0 +1,248 @@
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+% \usepackage{polski}
+\usepackage{adjustbox}
+\usepackage{multirow}
+\usetheme{Madrid}
+\usepackage{amsmath}
+\usepackage{setspace}
+
+\usepackage{amssymb}% http://ctan.org/pkg/amssymb
+\usepackage{pifont}% http://ctan.org/pkg/pifont
+\newcommand{\cmark}{\textcolor{PineGreen}{\ding{51}}}%
+\newcommand{\xmark}{\textcolor{Bittersweet}{\ding{55}}}%
+
+\usecolortheme[named=ForestGreen]{structure}
+
+\title{Identification of New Therapeutic Substances for Ischemic Stroke Treatment Using Artificial Intelligence Methods}
+\author{Mikołaj Kikolski}
+\centering
+\date{\today}
+\begin{document}
+
+\begin{frame}
+     \centering
+  {\huge \bfseries \inserttitle \par}
+  \vspace{1cm}
+  {\large \insertauthor \par}
+  \vspace{0.3cm}
+  {\small \textbf{Supervisor:} Mateusz Rzycki, PhD \par}
+  \vspace{0.8cm}
+  {\small \insertdate \par}
+\end{frame}
+
+\begin{frame}{Ischemic stroke}
+\begin{columns}
+    \begin{column}{0.6\textwidth}
+        \begin{figure}[T]
+            \centering
+            \includegraphics[width=\linewidth]{stroke-stats-fig.pdf}
+        \end{figure}
+        \begin{center}
+    \footnotesize{\textbf{Fig.~1:} Plot of projected stroke incidence growth for the years 2020 -- 2030}
+\end{center}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+        \begin{itemize}
+            \item 85\% of all stroke incidents
+            \item 2nd most common death cause and one of the biggest factor of DALY loss
+            \item One stroke every 2.5s worldwide
+            \item Therapy limited to few hours after the incident
+        \end{itemize}
+    \end{column}
+\end{columns}
+\vfill
+\makebox[\linewidth][r]{%
+  \tiny
+  \parbox{0.6\linewidth}{
+    L. Pu \textit{et al.}, Projected Global Trends in Ischemic Stroke Incidence, Deaths and Disability-Adjusted Life Years From 2020 to 2030, \textit{Stroke}, vol. \textit{54}, no. \textit{5}, pp. \textit{1330-1339}, 2023.
+  }%
+}
+\end{frame}
+
+\begin{frame}{TYMP-4}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth]{tymp4.png}
+    \end{figure}
+    \begin{center}
+    \footnotesize{\textbf{Fig.~2:} 3D Structure of TYMP-4 protein (PDB ID: 2J0F) presented in:  K. El Omari \textit{et al.}, Structural basis for non-
+    competitive product inhibition in human thymidine phosphorylase: implica-
+    tions for drug design, 
+    \textit{Biochemical Journal}, vol. \textit{399}, no. \textit{2}, pp. \textit{192-204}, 2006. TYMP-4 was proposed as ischemic stroke therapeutic target in: K. Gawryś \textit{et al.}, Platelet-derived drug targets and biomarkers of ischemic stroke—the first dynamic human lc-ms proteomic study, 
+    \textit{Journal of Clinical Medicine}, vol. \textit{11}, no. \textit{5}, 2022.}  
+    \end{center}
+\end{frame}
+
+\begin{frame}{Goal}
+    Proposal of a novel therapeutic agent for ischemic stroke using the artificial intelligence methods
+\end{frame}
+
+\begin{frame}{Previous work}
+   \large{\textbf{Deep Reinforcement Learning for De-Novo Drug Design}}\\
+   {\usebeamercolor*[bg]{palette tertiary}Maria Popova, Olexand Isayev, Alexander Tropsha}\\
+   \small{\textit{Science Advances}, vol. 4, no. 7, 2018}\\ \small{\usebeamercolor*[bg]{palette primary}\href{https://doi.org/10.1126/sciadv.aap7885}{DOI: 10.1126/sciadv.aap7885}}\\
+   
+    
+    \flushleft{\large{\textbf{Summary:}}}
+   \begin{itemize}
+       \item Application of reinforced learning techniques improves the accuracy of generative neural network
+       \item Recurrent neural networks are obsolete and could be replaced with more advanced architectures
+       \item The policy based reinforcement is suspectible to human error
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{Network architecture}
+\begin{columns}
+    \begin{column}{0.5\textwidth}
+        \begin{itemize}
+            \item Transformer Neural Network for molecule generation
+            \item Deep Q-Network for molecule evaluation
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+        \begin{figure}[T]
+            \centering
+            \includegraphics[width=\linewidth]{cyber-arch.png}
+        \end{figure}
+        \begin{center}
+    \footnotesize{\textbf{Fig.~3:} Reinforced learning schematic}
+\end{center}
+    \end{column}
+\end{columns}
+\end{frame}
+\begin{frame}{Generative network architecture}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{cyber - tnn.pdf}
+    \end{figure}
+    \begin{center}
+    \footnotesize{\textbf{Fig.~4:} TNN Generator flowchart. Architecture based of GPT-2 original paper: A. Radford \textit{et al.}, Language Models are Unsupervised Multitask Learners, 2019.}
+\end{center}
+\end{frame}
+    
+
+\begin{frame}{Training dataset}
+    \flushleft{\large{\textbf{Main characteristics}}}\\
+    \begin{itemize}
+        \item SMILES notation
+        \item Quantity: $\sim 1.5\cdot 10^6$
+    \end{itemize}
+    \flushleft{\large{\textbf{Databases}}}\\
+    \begin{itemize}
+        \item ChEMBL (\href{https://www.ebi.ac.uk/chembl}{{\usebeamercolor*[bg]{palette primary}\underline{https://www.ebi.ac.uk/chembl}}}, Zdrazil \textit{et al.}, 2023.)
+    \end{itemize}
+    \flushleft{\large{\textbf{Additional properties}}}\\
+    \begin{itemize}
+        \item SMILES strings were limited to 100 characters, as the most of the chemicals contained in ChEMBL database fulfill this critierion 
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Reinforcement learning}
+    It's the most important moment of the training -- the generative network is then transformed from gernerating generally valid molecules to optimizing certain parameters. The reward function predicted by DQN is:
+    \begin{equation*}
+        R(x) = 0.01\cdot SA(x) + 0.4\cdot QED(x) - \frac{DR(x) - DR_{min}}{2(DR_{max} - DR_{min})}
+    \end{equation*}
+
+    \flushleft{where:}
+    \begin{itemize}
+        \item $SA(x)$ -- synthetic accessibility (Ertl \textit{et al.}, 2009)
+        \item $QED(x)$ -- quantitative drug-likeness estimate (Bickerton \textit{et al.}, 2012)
+        \item $DR(x)$ -- top docking score for given ligand
+        \item $DR_{max}$, $DR_{min}$ -- highest and lowest docking scores for molecules binding to the TYMP-4 protein from the results found in the BindingDB
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Implementation details}
+    \flushleft{\large{\textbf{Used tools}}}\\
+    \begin{itemize}
+        \item Implementation of TNN and DQN: \href{https://pytorch.org/projects/pytorch/}{{\usebeamercolor*[bg]{palette primary}\underline{PyTorch 2.5.1}}}
+        \item Computation of farmacological estimates: \href{https://www.rdkit.org/docs/api-docs.html}{{\usebeamercolor*[bg]{palette primary}\underline{RDKit 2023.03.1}}}
+        \item Docking simulations: \href{https://github.com/DeltaGroupNJUPT/Vina-GPU-2.1/tree/main/QuickVina2-GPU-2.1}{{\usebeamercolor*[bg]{palette primary}\underline{QuickVina2 GPU}}}
+        \item Molecule preprocessing \href{https://jcheminf.biomedcentral.com/articles/10.1186/1758-2946-3-33}{{\usebeamercolor*[bg]{palette primary}\underline{OpenBabel 3}}}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Results}
+\resizebox{.8\textwidth}{!}{%
+    \begin{columns}
+        \begin{column}{0.33\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=\linewidth]{mol-1.png}
+            \end{figure}
+        \end{column}
+        \begin{column}{0.33\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=\linewidth]{mol-2.png}
+            \end{figure}
+        \end{column}
+        \begin{column}{0.33\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=\linewidth]{mol-3.png}
+            \end{figure}
+        \end{column}
+    \end{columns}%
+}
+\begin{center}
+        \footnotesize{\textbf{Fig~5:} Sample molecules proposed by the model}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Results}
+    Sample candidates were further analyzed for potential toxicity using ProTox 3.0 (Banerjee \textit{et al.}, 2024).
+
+    \begin{table}[H]
+        \centering
+        \label{tab:summary}
+        {\footnotesize\caption{Summary of parameters computed for the candidates. \cmark  indicates no toxicity of given type while  \xmark  indicates considerable risk. Abbreviations $T_{\mathrm{N}}$, $T_{\mathrm{C}}$, $T_{\mathrm{H}}$, $T_{\mathrm{R}}$, $T_{\mathrm{BBB}}$ stand for neuro-, cyto-, hepato- and respirotoxicity and ability to damage blood-brain barrier.}}
+        \begin{tabular}{c|ccccccccc}
+           Lp.  & $M$ [g/mol] & QED & SA & $LD50$ [mg/kg] & $T_{\mathrm{N}}$ & $T_{\mathrm{C}}$ & $T_{\mathrm{H}}$ & $T_{\mathrm{R}}$ & $T_{\mathrm{BBB}}$ \\ \hline \hline
+           1  & $242.66$ & $0.696$ & $3.179$ & $200$ & \xmark & \cmark & \cmark & \xmark & \cmark/\xmark \\
+           2  & $287.09$ & $0.663$ & $4.258$ & $2400$ & \xmark & \cmark & \cmark & \xmark & \xmark \\
+           3  & $335.27$ & $0.380$ & $3.972$ & $1000$ & \cmark/\xmark & \cmark & \cmark & \xmark & \cmark
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item Reinforcement learning is a viable method of accelerating drug discovery
+        \item TNNs are capable of generating chemically correct SMILES strings with practically no syntactic errors (as opposed to RNNs used by Popova \textit{et al.})
+        \item Further experiments are required to determine usefulness of DQNs when compared to policy based reinforcing agents
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Further development}
+    \begin{itemize}
+        \item Assessment of the architecture -- is the number of layers a good fit for the task?
+        \item Further development of reward function -- modify weights or include more parameters.
+        \item Introduction of training dataset permutations in order to promote molecule diversity as described by Blanchard \textit{et al.}, 2021.
+        \item Further verification of TYMP-4 usefullness as a therapeutic target for ischemic stroke
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Q\&A Session}
+\begin{columns}
+    \begin{column}{0.5\textwidth}
+        \begin{center}
+        \large Thank you for your attention!
+    \end{center}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+        \begin{figure}[H]
+            \centering
+        \includegraphics[width=.6\linewidth]{sulflower.png}
+        \end{figure}
+    \end{column}
+\end{columns}
+    
+\end{frame}
+
+\end{document}
